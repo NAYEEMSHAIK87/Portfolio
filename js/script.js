@@ -92,5 +92,42 @@ document.querySelectorAll(".placeholder-link").forEach((link) => {
   });
 });
 
+const contactForm = document.querySelector(".contact-form");
+if (contactForm instanceof HTMLFormElement) {
+  const emailInput = contactForm.elements.namedItem("email");
+  const messageInput = contactForm.elements.namedItem("message");
+  const formStatus = contactForm.querySelector(".form-status");
+
+  if (emailInput instanceof HTMLInputElement && messageInput instanceof HTMLTextAreaElement) {
+    emailInput.addEventListener("input", () => emailInput.setCustomValidity(""));
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      emailInput.setCustomValidity("");
+
+      if (!emailInput.value.trim()) {
+        emailInput.setCustomValidity("Please enter your email address.");
+      } else if (!emailInput.validity.valid) {
+        emailInput.setCustomValidity("Please enter a valid email address.");
+      }
+
+      if (!contactForm.reportValidity()) {
+        if (formStatus) formStatus.textContent = "Check your email address and message, then try again.";
+        return;
+      }
+
+      const recipient = contactForm.dataset.recipient;
+      if (!recipient) {
+        throw new Error("Contact form recipient is not configured.");
+      }
+
+      const subject = encodeURIComponent("Portfolio contact");
+      const body = encodeURIComponent(`Reply to: ${emailInput.value.trim()}\n\n${messageInput.value.trim()}`);
+      if (formStatus) formStatus.textContent = "Opening your email app to send this message.";
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    });
+  }
+}
+
 const yearElement = document.querySelector("#current-year");
 if (yearElement) yearElement.textContent = String(new Date().getFullYear());

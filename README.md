@@ -9,7 +9,7 @@ Open `index.html` in a modern browser, or serve this folder with any static file
 ## Personalize before publishing
 
 - Add the real resume PDF as `assets/resume/Nayeem_Basha_Resume.pdf`. Until it exists, the resume action displays a clear placeholder message.
-- Replace the empty `mailto:` links in `index.html` with the provided email address.
+- The email address `nayeembashapgr37@gmail.com` is configured in the contact section.
 - Replace the LinkedIn and GitHub placeholders with real profile URLs when available.
 - The technology list intentionally describes skills being learned or developed, not professional experience.
 

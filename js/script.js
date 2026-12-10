@@ -92,12 +92,5 @@ document.querySelectorAll(".placeholder-link").forEach((link) => {
   });
 });
 
-document.querySelectorAll('a[href="mailto:"]').forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    showToast("Email address has not been provided yet.");
-  });
-});
-
 const yearElement = document.querySelector("#current-year");
 if (yearElement) yearElement.textContent = String(new Date().getFullYear());
